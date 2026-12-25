@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUp, Award, BriefcaseBusiness, Code2, EllipsisVertical, FolderKanban, GraduationCap, House, Mail, UserRound, BookOpenText, X } from 'lucide-react'
+import { ArrowUp, Award, BriefcaseBusiness, Code2, EllipsisVertical, FolderKanban, GraduationCap, House, Mail, Moon, Sun, UserRound, BookOpenText, X } from 'lucide-react'
 import { nav, site } from '../config/site'
 import { seo } from '../config/seo'
 
@@ -14,12 +14,19 @@ function Logo() {
   )
 }
 
-function Navbar() {
+function Navbar({ theme, onToggleTheme }) {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#070b1f]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5">
         <Logo />
-        <Link to="/#contact" className="btn-primary px-4 py-2.5 text-sm sm:px-5">Let’s talk <Mail size={15} /></Link>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-pressed={theme === 'light'} className="btn-ghost h-10 w-10 p-0 sm:h-auto sm:w-auto sm:px-4 sm:py-2">
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            <span className="hidden text-sm sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+          <Link to="/#contact" className="btn-primary px-4 py-2.5 text-sm sm:px-5">Let’s talk <Mail size={15} /></Link>
+        </div>
       </div>
     </header>
   )
@@ -138,16 +145,21 @@ function useSeo(pathname, hash) {
 }
 
 export default function Layout({ children }) {
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark')
   const { pathname, hash } = useLocation()
   const reduceMotion = useReducedMotion()
   useSeo(pathname, hash)
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
   return (
     <>
       <a href="#main" className="sr-only z-50 rounded bg-white px-4 py-2 text-navy focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main key={`${pathname}${hash}`} id="main"
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.99 }}

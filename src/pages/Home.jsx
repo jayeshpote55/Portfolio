@@ -140,7 +140,7 @@ export default function Home() {
               </p>
               <h1 className="mt-4 max-w-3xl text-4xl leading-[1.08] font-bold md:text-5xl">
                 Hi, I’m <span className="gradient-text">{profile.name.split(' ')[0]}.</span><br />
-                <span className="text-white">I turn ideas into intelligent solutions.</span>
+                <span>I turn ideas into intelligent solutions.</span>
               </h1>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">{profile.intro}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">

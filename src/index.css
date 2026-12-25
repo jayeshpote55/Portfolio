@@ -34,3 +34,92 @@ h1, h2, h3 { @apply font-display text-white; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='light'] body {
+  background-color: #f5f7fb;
+  color: #334155;
+}
+
+html[data-theme='light'] h1,
+html[data-theme='light'] h2,
+html[data-theme='light'] h3 {
+  color: #0f172a;
+}
+
+html[data-theme='light'] header {
+  background-color: rgb(248 250 252 / 92%);
+  border-color: rgb(15 23 42 / 12%);
+}
+
+html[data-theme='light'] .glass {
+  background-color: rgb(255 255 255 / 88%);
+  border-color: rgb(15 23 42 / 12%);
+  box-shadow: 0 16px 40px rgb(15 23 42 / 6%);
+}
+
+html[data-theme='light'] .text-white {
+  color: #0f172a;
+}
+
+html[data-theme='light'] .btn-primary,
+html[data-theme='light'] [class~="bg-gradient-to-br"][class~="text-white"],
+html[data-theme='light'] [class~="from-violet-950"] .text-white,
+html[data-theme='light'] [class~="bg-[#070b1f]/85"][class~="text-white"],
+html[data-theme='light'] [class~="bg-violet-500/20"][class~="text-white"] {
+  color: #fff;
+}
+
+html[data-theme='light'] .btn-ghost,
+html[data-theme='light'] [class~="text-slate-200"] {
+  color: #334155;
+}
+
+html[data-theme='light'] [class~="text-slate-300"] {
+  color: #334155;
+}
+
+html[data-theme='light'] [class~="text-slate-400"],
+html[data-theme='light'] [class~="text-slate-500"],
+html[data-theme='light'] [class~="text-slate-600"] {
+  color: #64748b;
+}
+
+html[data-theme='light'] [class~="text-sky-300"] {
+  color: #0369a1;
+}
+
+html[data-theme='light'] [class~="border-white/10"],
+html[data-theme='light'] [class~="border-white/15"],
+html[data-theme='light'] [class~="border-white/20"] {
+  border-color: rgb(15 23 42 / 14%);
+}
+
+html[data-theme='light'] [class~="bg-white/5"],
+html[data-theme='light'] [class~="bg-white/10"] {
+  background-color: rgb(15 23 42 / 4%);
+}
+
+html[data-theme='light'] [class~="bg-[#070b1f]/85"],
+html[data-theme='light'] [class~="bg-[#080b18]"],
+html[data-theme='light'] [class~="bg-[#0c1230]"],
+html[data-theme='light'] [class~="bg-[#111735]"] {
+  background-color: #fff;
+}
+
+html[data-theme='light'] [class~="from-violet-950/70"] {
+  background-image: linear-gradient(135deg, #fff, #eff6ff);
+}
+
+html[data-theme='light'] .field {
+  background-color: #fff;
+  border-color: rgb(15 23 42 / 16%);
+  color: #0f172a;
+}
+
+html[data-theme='light'] .btn-ghost {
+  border-color: rgb(15 23 42 / 18%);
+}
+
