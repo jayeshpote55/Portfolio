@@ -15,7 +15,7 @@ npm run build
 
 ## Deploy to GitHub Pages
 
-The `main` branch is configured to build and deploy through GitHub Actions. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the `Protfolio` repository. After pushing to `main`, the portfolio will be available at <https://jayeshpote55.github.io/Protfolio/>.
+The `main` branch is configured to build and deploy through GitHub Actions. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the `Portfolio` repository. After pushing to `main`, the portfolio will be available at <https://jayeshpote55.github.io/Portfolio/>.
 
 ## Add your real content
 

@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_SITE_URL: https://jayeshpote55.github.io/Protfolio
+      VITE_SITE_URL: https://jayeshpote55.github.io/Portfolio
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
