@@ -29,6 +29,73 @@ h1, h2, h3 { @apply font-display text-white; }
 .spin-slow { animation: spin 40s linear infinite; transform-origin: center; }
 @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
 
+.profile-orbit {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: grid;
+  place-items: center;
+}
+
+.profile-photo-shell,
+.profile-photo {
+  width: 144px;
+  height: 144px;
+  border-radius: 9999px;
+}
+
+.profile-photo-shell {
+  position: relative;
+  z-index: 1;
+  padding: 4px;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8, #34d399);
+  box-shadow: 0 18px 50px rgba(76, 29, 149, .38);
+}
+
+.profile-photo {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 3px solid #0b1028;
+}
+
+.profile-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(125, 211, 252, .35);
+  border-radius: 9999px;
+  animation: profile-orbit 8s linear infinite;
+}
+
+.profile-orbit-ring span {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  background: #67e8f9;
+  box-shadow: 0 0 14px #22d3ee, 0 0 28px rgba(34, 211, 238, .55);
+}
+
+@keyframes profile-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 640px) {
+  .profile-orbit {
+    width: 208px;
+    height: 208px;
+  }
+
+  .profile-photo-shell,
+  .profile-photo {
+    width: 168px;
+    height: 168px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

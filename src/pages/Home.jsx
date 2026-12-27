@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Award, Code2, ExternalLink, GraduationCap, MapPin, Play, Sparkles, Phone, BookOpenCheck, Trophy } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { useState } from 'react'
 import { Reveal } from '../components/ui'
 import { site } from '../config/site'
 import { profile } from '../data/profile'
@@ -124,8 +125,40 @@ function EmptySection({ icon: Icon, title, text }) {
 export default function Home() {
   const social = Object.entries(site.social).filter(([, url]) => url)
   const { hash, pathname } = useLocation()
+  const [formStatus, setFormStatus] = useState({ state: 'idle', message: '' })
   const hashPages = { '#home': 'home', '#about': 'about', '#skills': 'skills', '#projects': 'projects', '#certificates': 'certificates', '#education': 'education', '#experience': 'experience', '#publication': 'publication', '#contact': 'contact', '#awards': 'certificates' }
   const currentPage = pathname === '/' ? hashPages[hash] || 'home' : pathname.slice(1)
+
+  const handleContactSubmit = async (event) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    setFormStatus({ state: 'sending', message: 'Sending your message...' })
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      })
+      const result = await response.json()
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || 'Your message could not be sent.')
+      }
+
+      form.reset()
+      setFormStatus({
+        state: 'success',
+        message: 'Message sent successfully. If this is your first submission, activate the form from the email sent to Jayesh.',
+      })
+    } catch (error) {
+      setFormStatus({
+        state: 'error',
+        message: error.message || 'Unable to send the message. Please try the Email Me link instead.',
+      })
+    }
+  }
+
   return (
     <>
       {currentPage === 'home' && <>
@@ -165,11 +198,17 @@ export default function Home() {
                   <Code2 size={20} className="text-slate-500" />
                 </div>
                 {profile.photo
-                  ? <div className="mt-5 h-[76px] w-[76px] rounded-[24px] bg-gradient-to-br from-violet-400 via-sky-400 to-emerald-300 p-[2px] shadow-xl shadow-violet-950/40">
-                    <img src={profile.photo} alt={profile.name} className="h-full w-full rounded-[22px] object-cover" />
+                  ? <div className="profile-orbit mt-5" aria-label={`${profile.name} profile photo`}>
+                    <div className="profile-orbit-ring" aria-hidden="true"><span /></div>
+                    <div className="profile-photo-shell">
+                      <img src={profile.photo} alt={profile.name} className="profile-photo" />
+                    </div>
                   </div>
-                  : <div className="mt-5 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-500 font-display text-2xl font-bold text-white shadow-xl shadow-violet-950/40">
-                    {profile.name.split(' ').map((part) => part[0]).join('')}
+                  : <div className="profile-orbit mt-5">
+                    <div className="profile-orbit-ring" aria-hidden="true"><span /></div>
+                    <div className="grid h-36 w-36 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-sky-500 font-display text-4xl font-bold text-white shadow-xl shadow-violet-950/40 sm:h-44 sm:w-44">
+                      {profile.name.split(' ').map((part) => part[0]).join('')}
+                    </div>
                   </div>}
                 <h2 className="mt-3 text-xl font-bold">{profile.name}</h2>
                 <p className="mt-1 text-sky-300">{profile.role}</p>
@@ -363,14 +402,14 @@ export default function Home() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">Get in touch</p>
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">Let’s discuss opportunities and collaborations</h2>
             <p className="mt-3 text-sm text-slate-300">Send me a message and I’ll get back to you.</p>
-            <form className="mt-6 grid gap-3 sm:grid-cols-2" action={`https://formsubmit.co/${site.email}`} method="POST">
+            <form className="mt-6 grid gap-3 sm:grid-cols-2" onSubmit={handleContactSubmit}>
               <label className="text-sm font-medium text-slate-300">
                 Your Name
                 <input className="field" name="name" type="text" autoComplete="name" placeholder="Enter your name" required />
               </label>
               <label className="text-sm font-medium text-slate-300">
                 Your Email
-                <input className="field" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                <input className="field" name="_replyto" type="email" autoComplete="email" placeholder="you@example.com" required />
               </label>
               <label className="text-sm font-medium text-slate-300 sm:col-span-2">
                 Subject
@@ -383,9 +422,18 @@ export default function Home() {
               <input type="hidden" name="_subject" value="New Portfolio Message" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_next" value={`${site.url}/contact?sent=1`} />
+              <input type="text" name="_honey" tabIndex="-1" autoComplete="off" className="hidden" />
               <div className="sm:col-span-2">
-                <button className="btn-primary" type="submit">Send Message <ArrowUpRight size={17} /></button>
-                <p className="mt-3 text-xs text-slate-400">Your message will be sent to my email through the contact form.</p>
+                <button className="btn-primary" type="submit" disabled={formStatus.state === 'sending'}>
+                  {formStatus.state === 'sending' ? 'Sending...' : 'Send Message'} <ArrowUpRight size={17} />
+                </button>
+                {formStatus.message && (
+                  <p className={`mt-3 text-xs ${formStatus.state === 'error' ? 'text-red-300' : formStatus.state === 'success' ? 'text-emerald-300' : 'text-slate-400'}`} role="status" aria-live="polite">
+                    {formStatus.message}
+                  </p>
+                )}
+                {formStatus.state === 'idle' && <p className="mt-3 text-xs text-slate-400">Your message will be sent to Jayesh's email through the contact form.</p>}
               </div>
             </form>
           </div>
