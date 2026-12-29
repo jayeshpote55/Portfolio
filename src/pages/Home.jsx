@@ -163,34 +163,44 @@ export default function Home() {
     <>
       {currentPage === 'home' && <>
       <section id="home" className="relative scroll-mt-24 overflow-hidden py-6 md:py-8">
+        <div
+          aria-hidden
+          className="home-background-image pointer-events-none absolute inset-0 bg-cover"
+          style={{
+            backgroundImage: `url("${import.meta.env.BASE_URL}portfolio/home-background.png")`,
+            backgroundPosition: 'center 38%',
+          }}
+        />
+        <div aria-hidden className="home-background-overlay pointer-events-none absolute inset-0" />
         <div aria-hidden className="blob top-0 -left-40 h-96 w-96 bg-violet-700" />
         <div aria-hidden className="blob top-20 -right-36 h-96 w-96 bg-sky-700" />
-        <div className="wrap relative grid items-center gap-6 md:grid-cols-[1.2fr_.8fr]">
+        <div className="wrap relative grid items-center gap-8 md:grid-cols-[1.15fr_.85fr]">
           <div>
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-300/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-200">
-                <Sparkles size={14} />                 {profile.tagline}
+                <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.9)]" />
+                {profile.availability}
               </p>
-              <h1 className="mt-4 max-w-3xl text-4xl leading-[1.08] font-bold md:text-5xl">
-                Hi, I’m <span className="gradient-text">{profile.name.split(' ')[0]}.</span><br />
-                <span>I turn ideas into intelligent solutions.</span>
+              <h1 className="mt-5 max-w-3xl text-4xl leading-[1.06] font-bold md:text-6xl">
+                Hi, I’m <span className="gradient-text">{profile.name.split(' ')[0]}.</span>
+                <span className="mt-2 block text-white/95">{profile.headline}</span>
               </h1>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">{profile.intro}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">{profile.intro}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
                 <span className="inline-flex items-center gap-2"><Code2 size={16} className="text-sky-300" />{profile.role}</span>
                 <span className="inline-flex items-center gap-2"><MapPin size={16} className="text-sky-300" />{profile.location}</span>
               </div>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link to="/#projects" className="btn-primary">Explore my work <ArrowUpRight size={18} /></Link>
                 <Link to="/#contact" className="btn-ghost">Get in touch</Link>
               </div>
-              <Link to="/#about" className="mt-5 inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-white">
+              <Link to="/#about" className="mt-6 inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-white">
                 Scroll to explore <ArrowDown size={15} />
               </Link>
             </Reveal>
           </div>
           <Reveal delay={0.12} className="mx-auto w-full max-w-md">
-            <div className="glass relative overflow-hidden p-4 sm:p-5">
+            <div className="glass relative overflow-hidden p-5 sm:p-6">
               <div aria-hidden className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl" />
               <div className="relative">
                 <div className="flex items-center justify-between">
@@ -198,23 +208,27 @@ export default function Home() {
                   <Code2 size={20} className="text-slate-500" />
                 </div>
                 {profile.photo
-                  ? <div className="profile-orbit mt-5" aria-label={`${profile.name} profile photo`}>
+                  ? <div className="profile-orbit mx-auto mt-5" aria-label={`${profile.name} profile photo`}>
                     <div className="profile-orbit-ring" aria-hidden="true"><span /></div>
                     <div className="profile-photo-shell">
                       <img src={profile.photo} alt={profile.name} className="profile-photo" />
                     </div>
                   </div>
-                  : <div className="profile-orbit mt-5">
+                  : <div className="profile-orbit mx-auto mt-5">
                     <div className="profile-orbit-ring" aria-hidden="true"><span /></div>
                     <div className="grid h-36 w-36 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-sky-500 font-display text-4xl font-bold text-white shadow-xl shadow-violet-950/40 sm:h-44 sm:w-44">
                       {profile.name.split(' ').map((part) => part[0]).join('')}
                     </div>
                   </div>}
-                <h2 className="mt-3 text-xl font-bold">{profile.name}</h2>
-                <p className="mt-1 text-sky-300">{profile.role}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{profile.homeSummary}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {profile.tools.slice(0, 6).map((tool) => <span key={tool} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-slate-300">{tool}</span>)}
+                <div className="mt-4 text-center">
+                  <h2 className="text-2xl font-bold">{profile.name}</h2>
+                  <p className="mt-1 text-sm font-semibold text-sky-300">{profile.role}</p>
+                  <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-400">{profile.homeSummary}</p>
+                </div>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {profile.tools.slice(0, 6).map((tool) => (
+                    <span key={tool} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-slate-300">{tool}</span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -225,18 +239,18 @@ export default function Home() {
       <section className="wrap pb-3" aria-label="Portfolio at a glance">
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {[
-            [projects.length, projects.length === 1 ? 'Featured project' : 'Featured projects', Code2],
-            [profile.tools.length, 'Skills & tools', Sparkles],
-            [profile.certificates.length, 'Certificates', BookOpenCheck],
-            [profile.education.length, 'Education milestones', GraduationCap],
-          ].map(([value, label, Icon]) => (
-            <Reveal key={label}>
-              <article className="glass group flex h-full items-center gap-2 p-3 transition hover:border-violet-300/30 sm:gap-3">
+            [projects.length, projects.length === 1 ? 'Featured project' : 'Featured projects', Code2, '/#projects'],
+            [profile.tools.length, 'Skills & tools', Sparkles, '/#skills'],
+            [profile.certificates.length, 'Certificates', BookOpenCheck, '/#certificates'],
+            [profile.education.length, 'Education milestones', GraduationCap, '/#education'],
+          ].map(([value, label, Icon, href]) => (
+            <Reveal key={label} className="h-full">
+              <Link to={href} aria-label={`Open ${label}`} className="glass group flex h-full items-center gap-2 p-3 transition hover:-translate-y-1 hover:border-violet-300/40 hover:shadow-xl hover:shadow-violet-950/20 focus-visible:outline-2 focus-visible:outline-offset-3 sm:gap-3">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-300 transition group-hover:bg-violet-500/25">
                   <Icon size={15} aria-hidden />
                 </span>
                 <div><p className="font-display text-xl font-bold text-white sm:text-2xl">{value}</p><p className="text-[11px] leading-tight text-slate-400 sm:text-xs">{label}</p></div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>

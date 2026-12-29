@@ -21,4 +21,6 @@ The `main` branch is configured to build and deploy through GitHub Actions. Enab
 
 Your profile, skills, education, training, certificates and publication are initialized from the old portfolio you shared. Edit `src/data/profile.js` to update them. Edit `src/data/projects.js` to add projects, screenshots, source/live links and video.
 
+The first profile/hero section is controlled by these fields in `src/data/profile.js`: `name`, `role`, `headline`, `availability`, `location`, `photo`, `intro`, and `homeSummary`. Replace `public/portfolio/profile.jpeg` to change the profile photo.
+
 The photo, certificate scans, award photo, publication PDF and project video are in `public/portfolio/`. Add contact email and public social profile overrides in `.env` if needed. These `VITE_` values are public in the built website; never put passwords or private keys there.

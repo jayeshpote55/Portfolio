@@ -29,6 +29,11 @@ h1, h2, h3 { @apply font-display text-white; }
 .spin-slow { animation: spin 40s linear infinite; transform-origin: center; }
 @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
 
+.home-background-image { opacity: .48; }
+.home-background-overlay {
+  background: linear-gradient(90deg, rgba(7, 11, 31, .88), rgba(7, 11, 31, .66) 55%, rgba(7, 11, 31, .5));
+}
+
 .profile-orbit {
   position: relative;
   width: 176px;
@@ -108,6 +113,14 @@ html[data-theme='light'] {
 html[data-theme='light'] body {
   background-color: #f5f7fb;
   color: #334155;
+}
+
+html[data-theme='light'] #home .home-background-image {
+  opacity: .28;
+}
+
+html[data-theme='light'] #home .home-background-overlay {
+  background: linear-gradient(90deg, rgba(245, 247, 251, .9), rgba(245, 247, 251, .76) 55%, rgba(245, 247, 251, .68));
 }
 
 html[data-theme='light'] h1,

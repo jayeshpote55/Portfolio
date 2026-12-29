@@ -4,6 +4,8 @@ export const profile = {
   name: 'Jayesh Pote',
   role: 'Full Stack Developer | AI/ML Enthusiast | DSA Learner',
   tagline: 'Technology with purpose',
+  headline: 'I turn ideas into practical digital solutions.',
+  availability: 'Open to opportunities',
   location: 'Pune, India',
   photo: portfolioAsset('profile.jpeg'),
   intro: 'Full Stack Developer and intermediate-level AI/ML enthusiast building practical, user-focused applications.',
